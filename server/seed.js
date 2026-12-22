@@ -18,6 +18,7 @@ const users = [
 const insertUser = db.prepare('INSERT INTO users (id, name, email, role, team) VALUES (?, ?, ?, ?, ?)');
 for (const u of users) insertUser.run(...u);
 
+
 const firstNames = ['Aarav', 'Diya', 'Ishaan', 'Kavya', 'Rohan', 'Sara', 'Vikram', 'Zoya', 'Arjun', 'Anika'];
 const lastNames = ['Kapoor', 'Nair', 'Joshi', 'Desai', 'Bose', 'Reddy', 'Malhotra', 'Pillai'];
 const messages = [
@@ -29,8 +30,8 @@ const messages = [
   'Our payment did not go through, can you check?',
 ];
 
-const insertLead = db.prepare(
-  'INSERT INTO leads (name, email, phone, message, team, owner_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+const insertNote = db.prepare(
+  'INSERT INTO notes (lead_id, author_id, body, content, created_at) VALUES (?, ?, ?, ?, ?)'
 );
 const insertNote = db.prepare('INSERT INTO notes (lead_id, author_id, body, created_at) VALUES (?, ?, ?, ?)');
 
@@ -51,7 +52,15 @@ for (let i = 0; i < 400; i++) {
     created,
   );
   for (let n = 0; n < i % 3; n++) {
-    insertNote.run(lastInsertRowid, team === 'sales' ? 2 : 3, `Follow-up ${n + 1}: called, waiting on a reply.`, created);
+   const noteText = `Follow-up ${n + 1}: called, waiting on a reply.`;
+
+insertNote.run(
+  lastInsertRowid,
+  team === 'sales' ? 2 : 3,
+  noteText,
+  noteText,
+  created
+);
   }
 }
 
